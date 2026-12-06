@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 스페인 폭염·산불 대응 AI 캠페인 송 — 온라인 형성평가 & 자기평가</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Pretendard / Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            terracotta: {
+              50: '#FDF4F1',
+              100: '#FCE5DD',
+              500: '#D95D39',
+              600: '#C24B29',
+              700: '#9E3A1E',
+            },
+            sun: {
+              400: '#F5A623',
+              500: '#F18F01',
+            },
+            forest: {
+              50: '#F1F8F2',
+              100: '#DCEFE0',
+              500: '#43A047',
+              600: '#2E7D32',
+              700: '#1B5E20',
+            },
+            warmbg: '#FAF8F5',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .smooth-transition {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-700">
+
+  <!-- 상단 고정 헤더 및 모드 전환 탭 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- 단원 정보 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-terracotta-600">
+            <span class="px-2.5 py-0.5 rounded-full bg-terracotta-50 border border-terracotta-100">고2 스페인어권 문화·음악과 미디어</span>
+            <span class="text-stone-400">|</span>
+            <span class="text-forest-700">Ⅲ. ¡Salvemos la Tierra! (4/4차시)</span>
+          </div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-stone-900 mt-1 tracking-tight">
+            2026 스페인 폭염·산불 대응 AI 캠페인 송 온라인 평가
+          </h1>
+        </div>
+
+        <!-- 모드 전환 버튼 (학생용 / 교사용 실시간 통계) -->
+        <nav class="flex p-1 bg-stone-100 rounded-2xl border border-stone-200/80 self-start md:self-auto w-full md:w-auto" aria-label="화면 모드 전환">
+          <button
+            id="tab-student-btn"
+            type="button"
+            onclick="switchTab('student')"
+            class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold smooth-transition bg-terracotta-500 text-white shadow-sm flex items-center justify-center gap-1.5"
+          >
+            <span>📝</span>
+            <span>학생용 평가 참여</span>
+          </button>
+          <button
+            id="tab-teacher-btn"
+            type="button"
+            onclick="switchTab('teacher')"
+            class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold smooth-transition text-stone-600 hover:text-stone-900 flex items-center justify-center gap-1.5"
+          >
+            <span>📊</span>
+            <span>교사용 실시간 통계</span>
+            <span id="header-count-badge" class="ml-1 px-2 py-0.5 text-[11px] rounded-full bg-forest-100 text-forest-700 font-extrabold">24명</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 인라인 알림/오류 메시지 배너 (alert 대체) -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3.5 rounded-2xl shadow-xl border text-sm font-semibold flex items-center justify-between gap-3 animate-fade-up">
+    <div class="flex items-center gap-2.5">
+      <span id="toast-icon" class="text-lg">⚠️</span>
+      <span id="toast-message">안내 메시지</span>
+    </div>
+    <button type="button" onclick="hideToast()" class="text-xs opacity-75 hover:opacity-100 px-2 py-1 rounded-lg">닫기</button>
+  </div>
+
+  <!-- 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 학생용 평가 참여 (Student View)                      -->
+    <!-- ========================================================= -->
+    <section id="view-student" class="max-w-2xl mx-auto space-y-6 animate-fade-up">
+
+      <!-- 학생용 평가 입력 폼 -->
+      <form id="student-form" novalidate class="space-y-6">
+
+        <!-- 안내 배너 -->
+        <div class="bg-gradient-to-r from-terracotta-500 to-sun-500 rounded-3xl p-5 sm:p-6 text-white shadow-md">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">정리 단계 · 소요 시간 약 3~5분</span>
+              <h2 class="text-lg sm:text-xl font-extrabold leading-snug">오늘 만든 AI 캠페인 송을 되돌아보며<br class="hidden sm:inline" /> 형성평가와 자기평가를 완료해 주세요!</h2>
+              <p class="text-xs sm:text-sm text-white/90 mt-1.5">제출 즉시 채점 결과와 해설을 확인할 수 있습니다.</p>
+            </div>
+            <div class="text-3xl sm:text-4xl select-none">🎸🌍</div>
+          </div>
+        </div>
+
+        <!-- 섹션 1: 학생 기본 정보 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5 border-b border-stone-100 pb-3">
+            <span class="w-7 h-7 rounded-xl bg-terracotta-50 text-terracotta-600 font-extrabold text-sm flex items-center justify-center">1</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">학생 기본 정보</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-id" class="block text-sm font-bold text-stone-700 mb-1.5">학번 <span class="text-terracotta-500">*</span></label>
+              <input
+                type="text"
+                id="student-id"
+                inputmode="numeric"
+                placeholder="예: 20305"
+                class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-stone-50/50 text-stone-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-terracotta-500 smooth-transition"
+              />
+            </div>
+            <div>
+              <label for="student-name" class="block text-sm font-bold text-stone-700 mb-1.5">이름 <span class="text-terracotta-500">*</span></label>
+              <input
+                type="text"
+                id="student-name"
+                placeholder="이름 입력"
+                class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-stone-50/50 text-stone-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-terracotta-500 smooth-transition"
+              />
+            </div>
+          </div>
+
+          <!-- 소속 모둠 선택 -->
+          <div>
+            <span class="block text-sm font-bold text-stone-700 mb-2">소속 모둠 <span class="text-terracotta-500">*</span></span>
+            <div id="group-selector" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <button type="button" data-value="1모둠" onclick="selectPill('group', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition">1모둠</button>
+              <button type="button" data-value="2모둠" onclick="selectPill('group', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition">2모둠</button>
+              <button type="button" data-value="3모둠" onclick="selectPill('group', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition">3모둠</button>
+              <button type="button" data-value="4모둠" onclick="selectPill('group', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition">4모둠</button>
+              <button type="button" data-value="5모둠" onclick="selectPill('group', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition">5모둠</button>
+              <button type="button" data-value="6모둠" onclick="selectPill('group', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition">6모둠</button>
+            </div>
+          </div>
+
+          <!-- 모둠 내 역할 선택 -->
+          <div>
+            <span class="block text-sm font-bold text-stone-700 mb-2">모둠 내 나의 역할 <span class="text-terracotta-500">*</span></span>
+            <div id="role-selector" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-value="이끔이" onclick="selectPill('role', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold hover:border-forest-400 smooth-transition">👑 이끔이</button>
+              <button type="button" data-value="기록이" onclick="selectPill('role', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold hover:border-forest-400 smooth-transition">✍️ 기록이</button>
+              <button type="button" data-value="언어 탐정이" onclick="selectPill('role', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold hover:border-forest-400 smooth-transition">🔍 언어 탐정이</button>
+              <button type="button" data-value="AI·음악 디렉터" onclick="selectPill('role', this)" class="pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold hover:border-forest-400 smooth-transition">🎧 AI·음악 디렉터</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 섹션 2: 온라인 형성평가 (2문항 객관식) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-terracotta-50 text-terracotta-600 font-extrabold text-sm flex items-center justify-center">2</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-stone-900">형성평가 (객관식 2문항)</h3>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">자동 채점</span>
+          </div>
+
+          <!-- 문항 1 -->
+          <div class="space-y-3">
+            <div class="flex items-start gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-terracotta-100 text-terracotta-700 text-xs font-extrabold shrink-0 mt-0.5">문항 1 · 음악 장르</span>
+              <p class="text-sm sm:text-base font-bold text-stone-900 leading-relaxed">
+                빠른 4박자 통기타 스트로크와 리드미컬한 손뼉(팔마스) 소리가 특징이며, 밝고 에너지 넘치는 구호형 캠페인에 잘 어울리는 스페인어권 대중음악 장르는?
+              </p>
+            </div>
+            <div class="space-y-2.5 pl-0 sm:pl-2" role="radiogroup" aria-label="문항 1 선택지">
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-terracotta-50/50 cursor-pointer smooth-transition">
+                <input type="radio" name="q1" value="1" class="w-4 h-4 accent-terracotta-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">① 스페인 룸바 (Spanish Rumba)</span>
+              </label>
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-terracotta-50/50 cursor-pointer smooth-transition">
+                <input type="radio" name="q1" value="2" class="w-4 h-4 accent-terracotta-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">② 플라멩코 팝 (Flamenco Pop)</span>
+              </label>
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-terracotta-50/50 cursor-pointer smooth-transition">
+                <input type="radio" name="q1" value="3" class="w-4 h-4 accent-terracotta-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">③ 라틴 팝 (Latin Pop)</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="border-stone-100" />
+
+          <!-- 문항 2 -->
+          <div class="space-y-3">
+            <div class="flex items-start gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-forest-100 text-forest-700 text-xs font-extrabold shrink-0 mt-0.5">문항 2 · 스페인어 문법</span>
+              <p class="text-sm sm:text-base font-bold text-stone-900 leading-relaxed">
+                다음 중 <span class="underline decoration-forest-500 decoration-2 underline-offset-4">“함께 숲을 보호하자!”</span>를 뜻하는 스페인어 청유문으로 옳은 것은?
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-2" role="radiogroup" aria-label="문항 2 선택지">
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-forest-50/60 cursor-pointer smooth-transition">
+                <input type="radio" name="q2" value="1" class="w-4 h-4 accent-forest-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">① ¡Protejamos el bosque!</span>
+              </label>
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-forest-50/60 cursor-pointer smooth-transition">
+                <input type="radio" name="q2" value="2" class="w-4 h-4 accent-forest-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">② ¡Protegemos el bosque!</span>
+              </label>
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-forest-50/60 cursor-pointer smooth-transition">
+                <input type="radio" name="q2" value="3" class="w-4 h-4 accent-forest-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">③ ¡No protejas el bosque!</span>
+              </label>
+              <label class="quiz-option flex items-center gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-forest-50/60 cursor-pointer smooth-transition">
+                <input type="radio" name="q2" value="4" class="w-4 h-4 accent-forest-600" />
+                <span class="text-sm sm:text-base font-semibold text-stone-800">④ ¡Proteger el bosque!</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 섹션 3: 자기평가 체크리스트 & 기후 행동 실천 다짐 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5 border-b border-stone-100 pb-3">
+            <span class="w-7 h-7 rounded-xl bg-forest-50 text-forest-700 font-extrabold text-sm flex items-center justify-center">3</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">자기평가 및 기후 행동 실천 다짐</h3>
+          </div>
+
+          <div id="self-eval-container" class="space-y-4">
+            <!-- JS로 4개 문항 렌더링 -->
+          </div>
+
+          <!-- 기후 행동 실천 다짐 한 줄 -->
+          <div class="pt-3 border-t border-stone-100 space-y-2.5">
+            <label for="pledge-input" class="block text-sm font-extrabold text-forest-700">
+              🌱 오늘부터 실천할 나의 기후 행동 다짐 한 줄 <span class="text-terracotta-500">*</span>
+            </label>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-stone-500 self-center mr-1">스페인어 구호 넣기:</span>
+              <button type="button" onclick="appendSlogan('¡Protejamos el bosque!')" class="px-2.5 py-1 rounded-full bg-forest-50 hover:bg-forest-100 text-forest-700 border border-forest-200 text-xs font-bold smooth-transition">+ ¡Protejamos el bosque!</button>
+              <button type="button" onclick="appendSlogan('¡Cuidemos el agua!')" class="px-2.5 py-1 rounded-full bg-forest-50 hover:bg-forest-100 text-forest-700 border border-forest-200 text-xs font-bold smooth-transition">+ ¡Cuidemos el agua!</button>
+              <button type="button" onclick="appendSlogan('¡No hagas fuego!')" class="px-2.5 py-1 rounded-full bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 border border-terracotta-200 text-xs font-bold smooth-transition">+ ¡No hagas fuego!</button>
+              <button type="button" onclick="appendSlogan('¡Salvemos la Tierra!')" class="px-2.5 py-1 rounded-full bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 border border-terracotta-200 text-xs font-bold smooth-transition">+ ¡Salvemos la Tierra!</button>
+            </div>
+            <input
+              type="text"
+              id="pledge-input"
+              maxlength="120"
+              placeholder="예: 등산할 때 인화물질을 가져가지 않고 일회용품 사용을 줄이겠습니다. ¡Protejamos el bosque!"
+              class="w-full px-4 py-3.5 rounded-2xl border border-stone-300 bg-forest-50/30 text-stone-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-forest-500 smooth-transition"
+            />
+          </div>
+        </div>
+
+        <!-- 제출 버튼 -->
+        <button
+          type="submit"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-terracotta-500/25 active:scale-[0.99] smooth-transition flex items-center justify-center gap-2"
+        >
+          <span>✅ 평가 제출하고 정답·해설 확인하기</span>
+        </button>
+      </form>
+
+      <!-- 제출 완료 후 결과 및 해설 카드 -->
+      <div id="student-result-card" class="hidden space-y-5 animate-fade-up">
+        <!-- 점수 요약 배너 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-forest-500 shadow-md text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest-50 text-forest-700 text-xs font-extrabold">
+            <span>🎉 제출 완료</span>
+            <span>·</span>
+            <span id="res-student-meta">20305 김스페인 (1모둠 · 언어 탐정이)</span>
+          </div>
+          <h2 id="res-score-title" class="text-2xl sm:text-3xl font-extrabold text-stone-900">
+            형성평가 결과: <span class="text-forest-600">2 / 2문항 정답!</span>
+          </h2>
+          <p id="res-score-subtitle" class="text-sm text-stone-600">
+            ¡Excelente! 스페인어권 대중음악 장르와 청유문 표현을 완벽하게 이해했습니다.
+          </p>
+        </div>
+
+        <!-- 문항별 채점 및 핵심 해설 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-5">
+          <h3 class="text-base sm:text-lg font-extrabold text-stone-900 flex items-center gap-2">
+            <span>📖</span>
+            <span>문항별 채점 결과 및 핵심 해설</span>
+          </h3>
+
+          <!-- 문항 1 결과 -->
+          <div id="res-q1-box" class="p-4 rounded-2xl border space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-stone-800 text-white">문항 1 · 음악 장르 구분</span>
+              <span id="res-q1-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full">정답 ⭕</span>
+            </div>
+            <p class="text-sm font-bold text-stone-800">내 선택: <span id="res-q1-user" class="underline"></span></p>
+            <div class="text-xs sm:text-sm text-stone-700 bg-white/80 p-3 rounded-xl border border-stone-200/70 leading-relaxed">
+              <strong class="text-forest-700">[정답: ① 스페인 룸바]</strong> 스페인 룸바(Spanish Rumba)는 빠른 4박자 통기타 스트로크와 손뼉(팔마스) 리듬이 특징으로 구호형 캠페인에 적합합니다.<br />
+              <span class="text-stone-500 text-xs">※ 비교: 플라멩코 팝은 애절한 전통 창법+팝 비트, 라틴 팝은 가사 전달력이 뛰어난 대중적 팝 멜로디입니다.</span>
+            </div>
+          </div>
+
+          <!-- 문항 2 결과 -->
+          <div id="res-q2-box" class="p-4 rounded-2xl border space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-stone-800 text-white">문항 2 · 스페인어 청유문</span>
+              <span id="res-q2-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full">정답 ⭕</span>
+            </div>
+            <p class="text-sm font-bold text-stone-800">내 선택: <span id="res-q2-user" class="underline"></span></p>
+            <div class="text-xs sm:text-sm text-stone-700 bg-white/80 p-3 rounded-xl border border-stone-200/70 leading-relaxed">
+              <strong class="text-forest-700">[정답: ① ¡Protejamos el bosque!]</strong> ‘함께 ~하자!’를 뜻하는 청유문(1인칭 복수 명령)은 접속법 현재 어미인 <strong>-amos</strong>를 사용합니다.<br />
+              <span class="text-stone-500 text-xs">※ 오답 주의: ② ¡Protegemos는 직설법 현재(“우리는 보호한다”), ③ ¡No protejas는 부정 명령문(“보호하지 마”)입니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 나의 실천 다짐 카드 -->
+        <div class="bg-forest-50 rounded-3xl p-5 border border-forest-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-forest-700">🌱 학급 캠페인 보드에 등록된 나의 실천 다짐</span>
+            <span id="res-self-avg" class="text-xs font-bold text-forest-700 bg-white px-2.5 py-1 rounded-full border border-forest-200">자기평가 평균 3.0 / 3.0</span>
+          </div>
+          <p id="res-pledge-text" class="text-sm sm:text-base font-bold text-stone-900">“”</p>
+        </div>
+
+        <!-- 하단 액션 버튼 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="switchTab('teacher')"
+            class="py-3.5 px-5 rounded-2xl bg-forest-600 hover:bg-forest-700 text-white font-extrabold text-sm shadow-sm smooth-transition flex items-center justify-center gap-2"
+          >
+            <span>📊 교사용 실시간 통계에서 확인하기</span>
+          </button>
+          <button
+            type="button"
+            onclick="resetStudentForm()"
+            class="py-3.5 px-5 rounded-2xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-sm smooth-transition flex items-center justify-center gap-2"
+          >
+            <span>🔄 다른 학생 응답 입력하기</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 교사용 실시간 통계 (Teacher Live Dashboard)          -->
+    <!-- ========================================================= -->
+    <section id="view-teacher" class="hidden space-y-6 animate-fade-up">
+
+      <!-- 교사용 상단 컨트롤 바 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-forest-500 animate-pulse"></span>
+            LIVE 실시간 응답 현황
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-stone-900 mt-1">학급 형성평가 정답률 및 자기평가 통계</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="toggle-all-exp-btn"
+            onclick="toggleAllExplanations()"
+            class="px-3.5 py-2.5 rounded-xl bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 border border-terracotta-200 text-xs sm:text-sm font-extrabold smooth-transition"
+          >
+            💡 정답·오답 해설 모두 펼치기
+          </button>
+          <button
+            type="button"
+            onclick="exportCSV()"
+            class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-bold smooth-transition"
+          >
+            📥 CSV 저장
+          </button>
+          <button
+            type="button"
+            onclick="resetSampleData()"
+            class="px-3 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-500 border border-stone-200 text-xs font-semibold smooth-transition"
+            title="초기 24명 샘플 데이터로 되돌립니다"
+          >
+            🔄 초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- 4개 KPI 요약 카드 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">총 응답 제출 인원</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1"><span id="kpi-total">24</span><span class="text-base font-bold text-stone-500 ml-1">명</span></p>
+          <p class="text-xs text-forest-600 font-semibold mt-1">1~6모둠 전원 참여 중</p>
+        </div>
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">문항 1 정답률 (음악 장르)</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-terracotta-600 mt-1"><span id="kpi-q1-rate">92</span><span class="text-base font-bold ml-0.5">%</span></p>
+          <p class="text-xs text-stone-500 font-medium mt-1">정답: ① 스페인 룸바</p>
+        </div>
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">문항 2 정답률 (청유문)</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-forest-600 mt-1"><span id="kpi-q2-rate">79</span><span class="text-base font-bold ml-0.5">%</span></p>
+          <p class="text-xs text-stone-500 font-medium mt-1">정답: ① ¡Protejamos!</p>
+        </div>
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">자기평가 평균 점수</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-sun-500 mt-1"><span id="kpi-self-avg">2.78</span><span class="text-sm font-bold text-stone-400 ml-1">/ 3.0</span></p>
+          <p class="text-xs text-stone-500 font-medium mt-1">4개 영역 종합 성취도</p>
+        </div>
+      </div>
+
+      <!-- 형성평가 문항별 실시간 선택지 분포 (2열) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 문항 1 분석 카드 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-terracotta-100 text-terracotta-700 text-xs font-extrabold">문항 1 · 스페인어권 대중음악 장르</span>
+              <button type="button" onclick="toggleSingleExplanation('exp-q1')" class="text-xs font-bold text-terracotta-600 hover:underline">핵심 해설 보기 ▾</button>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+              빠른 4박자 통기타 스트로크와 리드미컬한 손뼉(팔마스) 소리가 특징인 장르는?
+            </p>
+            <div id="chart-q1" class="space-y-3 pt-1">
+              <!-- JS 동적 렌더링 -->
+            </div>
+          </div>
+
+          <div id="exp-q1" class="hidden p-4 rounded-2xl bg-forest-50 border border-forest-200 text-xs sm:text-sm text-stone-800 leading-relaxed">
+            <p class="font-extrabold text-forest-800 mb-1">✅ 정답 해설: ① 스페인 룸바 (Spanish Rumba)</p>
+            <p>통기타 스트로크와 손뼉(팔마스) 리듬이 어우러진 빠른 4박자 장르로 구호형 캠페인에 적합합니다. 플라멩코 팝은 애절한 전통 창법+팝 비트, 라틴 팝은 가사 전달력이 뛰어난 대중적 멜로디가 특징입니다.</p>
+          </div>
+        </div>
+
+        <!-- 문항 2 분석 카드 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-700 text-xs font-extrabold">문항 2 · 스페인어 명령문·청유문</span>
+              <button type="button" onclick="toggleSingleExplanation('exp-q2')" class="text-xs font-bold text-forest-700 hover:underline">핵심 해설 보기 ▾</button>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+              “함께 숲을 보호하자!”를 뜻하는 스페인어 청유문으로 옳은 것은?
+            </p>
+            <div id="chart-q2" class="space-y-3 pt-1">
+              <!-- JS 동적 렌더링 -->
+            </div>
+          </div>
+
+          <div id="exp-q2" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-stone-800 leading-relaxed">
+            <p class="font-extrabold text-amber-900 mb-1">✅ 정답 해설: ① ¡Protejamos el bosque! (오답 피드백 포인트)</p>
+            <p>청유문(“함께 ~하자”)은 접속법 현재 어미 <strong>-amos</strong>를 사용합니다. ② <strong>¡Protegemos</strong>는 직설법 현재(“우리는 보호한다”), ③ <strong>¡No protejas</strong>는 부정 명령문(“보호하지 마”)이므로 구분해 주세요!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 자기평가 문항별 평균 & 학급 기후 행동 실천 다짐 월 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 좌측 5열: 자기평가 루브릭 4개 항목 평균 -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-extrabold text-sun-500">SELF-ASSESSMENT ANALYTICS</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">자기평가 영역별 학급 평균</h3>
+          </div>
+          <div id="self-avg-chart" class="space-y-3.5">
+            <!-- JS 동적 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 우측 7열: 학급 기후 행동 실천 다짐 모아보기 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-forest-600">¡SALVEMOS LA TIERRA!</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-stone-900">🌱 학급 기후 행동 실천 다짐 모아보기</h3>
+            </div>
+            <select id="group-filter" onchange="renderDashboard()" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-stone-700 focus:outline-none">
+              <option value="ALL">전체 모둠 보기</option>
+              <option value="1모둠">1모둠</option>
+              <option value="2모둠">2모둠</option>
+              <option value="3모둠">3모둠</option>
+              <option value="4모둠">4모둠</option>
+              <option value="5모둠">5모둠</option>
+              <option value="6모둠">6모둠</option>
+            </select>
+          </div>
+
+          <div id="pledge-wall" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- JS 동적 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-stone-200/80 bg-white/60 py-4 px-4 text-center text-xs text-stone-500">
+    고2 스페인어권 문화 · 음악과 미디어 융합 수업 | Ⅲ. ¡Salvemos la Tierra! (4/4차시)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 기본 데이터 및 상태 정의
+    // =========================================================================
+    const STORAGE_KEY = 'spanish_campaign_eval_v1';
+
+    const SELF_EVAL_QUESTIONS = [
+      '스페인어 명령문·청유문을 활용해 가사의 철자와 강세 부호(á, é, í, ó, ú)를 바르게 점검했다.',
+      '스페인 룸바, 플라멩코 팝, 라틴 팝의 특징을 구분해 캠페인에 어울리는 장르를 선택했다.',
+      'Suno AI로 만든 음원의 스페인어 발음과 분위기를 비평하며 수정 과정에 참여했다.',
+      '모둠 내 내가 맡은 역할을 성실히 수행하고 친구들의 발표를 경청했다.'
+    ];
+
+    const Q1_OPTIONS = {
+      '1': '① 스페인 룸바 (Spanish Rumba)',
+      '2': '② 플라멩코 팝 (Flamenco Pop)',
+      '3': '③ 라틴 팝 (Latin Pop)'
+    };
+
+    const Q2_OPTIONS = {
+      '1': '① ¡Protejamos el bosque!',
+      '2': '② ¡Protegemos el bosque!',
+      '3': '③ ¡No protejas el bosque!',
+      '4': '④ ¡Proteger el bosque!'
+    };
+
+    // 모의수업 시연 시 바로 프로젝터에 띄울 수 있는 24명 현실적 샘플 데이터
+    const INITIAL_SAMPLE_DATA = [
+      { id: '20301', name: '강민준', group: '1모둠', role: '이끔이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '산불 예방을 위해 인화물질 소지를 금지하고 캠페인 송을 널리 공유하겠습니다! ¡Protejamos el bosque!', isNew: false },
+      { id: '20302', name: '김서연', group: '1모둠', role: '언어 탐정이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '스페인어 강세 부호처럼 작은 습관부터 꼼꼼히 지켜 지구를 보호할래요. ¡Salvemos la Tierra!', isNew: false },
+      { id: '20303', name: '박지훈', group: '1모둠', role: 'AI·음악 디렉터', q1: '1', q2: '2', self: [3, 3, 3, 3], pledge: '에어컨 적정 온도를 유지해 폭염의 원인이 되는 탄소 배출을 줄이겠습니다.', isNew: false },
+      { id: '20304', name: '이수빈', group: '1모둠', role: '기록이', q1: '1', q2: '1', self: [2, 3, 3, 3], pledge: '양치컵 사용과 샤워 시간 줄이기로 물 절약을 실천하겠습니다! ¡Cuidemos el agua!', isNew: false },
+      { id: '20305', name: '정우성', group: '2모둠', role: '이끔이', q1: '1', q2: '1', self: [3, 3, 2, 3], pledge: '가까운 거리는 걸어 다니며 기후위기 대응에 동참하겠습니다. ¡Salvemos la Tierra!', isNew: false },
+      { id: '20306', name: '최유진', group: '2모둠', role: '언어 탐정이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '텀블러를 매일 챙겨 다니며 일회용 플라스틱 컵 사용을 멈추겠습니다!', isNew: false },
+      { id: '20307', name: '한도윤', group: '2모둠', role: 'AI·음악 디렉터', q1: '3', q2: '1', self: [2, 2, 3, 3], pledge: '빈 교실 불 끄기와 대기전력 차단을 매일 실천하겠습니다.', isNew: false },
+      { id: '20308', name: '윤채원', group: '2모둠', role: '기록이', q1: '1', q2: '2', self: [3, 3, 3, 3], pledge: '산불 조심 기간에 숲과 공원을 깨끗이 아끼겠습니다! ¡No hagas fuego!', isNew: false },
+      { id: '20309', name: '장현우', group: '3모둠', role: '이끔이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '플라멩코 팝 가사처럼 지구의 아픔에 공감하고 분리배출을 철저히 하겠습니다.', isNew: false },
+      { id: '20310', name: '임지민', group: '3모둠', role: '언어 탐정이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '종이 타월 대신 개인 손수건을 사용해 나무를 지키겠습니다! ¡Protejamos el bosque!', isNew: false },
+      { id: '20311', name: '오시우', group: '3모둠', role: 'AI·음악 디렉터', q1: '1', q2: '1', self: [2, 3, 3, 2], pledge: '급식 잔반을 남기지 않고 친환경 식습관을 실천하겠습니다.', isNew: false },
+      { id: '20312', name: '서하은', group: '3모둠', role: '기록이', q1: '1', q2: '3', self: [3, 2, 3, 3], pledge: '스페인 폭염 뉴스를 잊지 않고 매일 에너지 절약을 실천하겠습니다.', isNew: false },
+      { id: '20313', name: '신예준', group: '4모둠', role: '이끔이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '친구들과 함께 대중교통 이용하기 챌린지를 시작하겠습니다! ¡Salvemos la Tierra!', isNew: false },
+      { id: '20314', name: '권나연', group: '4모둠', role: '언어 탐정이', q1: '1', q2: '1', self: [3, 3, 2, 3], pledge: '라벨 떼기와 올바른 분리수거로 자원 순환에 앞장서겠습니다.', isNew: false },
+      { id: '20315', name: '황준서', group: '4모둠', role: 'AI·음악 디렉터', q1: '2', q2: '1', self: [2, 3, 3, 3], pledge: '물 한 방울도 소중히 여기며 수도꼭지를 꼭 잠그겠습니다! ¡Cuidemos el agua!', isNew: false },
+      { id: '20316', name: '안소율', group: '4모둠', role: '기록이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '기후위기 캠페인 송을 가족들에게도 들려주며 환경 보호를 알리겠습니다.', isNew: false },
+      { id: '20317', name: '송민재', group: '5모둠', role: '이끔이', q1: '1', q2: '2', self: [3, 2, 3, 3], pledge: '장바구니를 항상 들고 다니며 비닐봉지 사용을 줄이겠습니다.', isNew: false },
+      { id: '20318', name: '전하린', group: '5모둠', role: '언어 탐정이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '우리 모두 함께 숲과 바다를 지키는 작은 영웅이 됩시다! ¡Protejamos el bosque!', isNew: false },
+      { id: '20319', name: '홍지호', group: '5모둠', role: 'AI·음악 디렉터', q1: '1', q2: '1', self: [2, 3, 3, 3], pledge: '안 쓰는 전자기기 플러그를 뽑아 대기전력을 아끼겠습니다.', isNew: false },
+      { id: '20320', name: '유다은', group: '5모둠', role: '기록이', q1: '1', q2: '1', self: [3, 3, 2, 3], pledge: '숲속에서 취사나 불씨 취급을 절대 하지 않도록 주변에도 알리겠습니다! ¡No hagas fuego!', isNew: false },
+      { id: '20321', name: '문태양', group: '6모둠', role: '이끔이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '스페인 룸바 리듬처럼 활기차게 매일 계단 이용하기를 실천하겠습니다!', isNew: false },
+      { id: '20322', name: '양서아', group: '6모둠', role: '언어 탐정이', q1: '1', q2: '2', self: [3, 3, 3, 3], pledge: '이메일함 정리와 디지털 탄소 발자국 줄이기에 동참하겠습니다.', isNew: false },
+      { id: '20323', name: '배건우', group: '6모둠', role: 'AI·음악 디렉터', q1: '1', q2: '1', self: [3, 2, 3, 3], pledge: '기후변화 문제에 꾸준히 관심을 가지고 실천하는 시민이 되겠습니다. ¡Salvemos la Tierra!', isNew: false },
+      { id: '20324', name: '조은채', group: '6모둠', role: '기록이', q1: '1', q2: '1', self: [3, 3, 3, 3], pledge: '일회용 빨대와 나무젓가락 대신 다회용 식기를 사용하겠습니다!', isNew: false }
+    ];
+
+    let selectedGroup = '';
+    let selectedRole = '';
+    let selfRatings = [0, 0, 0, 0];
+    let allExplanationsOpen = false;
+
+    // =========================================================================
+    // 2. 초기화 및 렌더링 유틸리티
+    // =========================================================================
+    function loadResponses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_SAMPLE_DATA));
+          return [...INITIAL_SAMPLE_DATA];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...INITIAL_SAMPLE_DATA];
+      }
+    }
+
+    function saveResponses(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // 스토리지 제한 환경 대비
+      }
+      updateHeaderBadge(list.length);
+    }
+
+    function updateHeaderBadge(count) {
+      const badge = document.getElementById('header-count-badge');
+      if (badge) badge.textContent = `${count}명`;
+    }
+
+    // 자기평가 4개 체크리스트 UI 생성
+    function renderSelfEvalForm() {
+      const container = document.getElementById('self-eval-container');
+      container.innerHTML = SELF_EVAL_QUESTIONS.map((qText, idx) => `
+        <div class="p-4 rounded-2xl bg-stone-50/80 border border-stone-200/80 space-y-2.5">
+          <p class="text-xs sm:text-sm font-bold text-stone-800 leading-snug">
+            <span class="text-forest-700 font-extrabold mr-1">Q${idx + 1}.</span>${qText}
+          </p>
+          <div class="grid grid-cols-3 gap-2" id="self-btn-group-${idx}">
+            <button type="button" onclick="selectSelfScore(${idx}, 3, this)" class="self-pill py-2 px-2 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-forest-400 smooth-transition">매우 그렇다 (3)</button>
+            <button type="button" onclick="selectSelfScore(${idx}, 2, this)" class="self-pill py-2 px-2 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-forest-400 smooth-transition">그렇다 (2)</button>
+            <button type="button" onclick="selectSelfScore(${idx}, 1, this)" class="self-pill py-2 px-2 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-forest-400 smooth-transition">노력 필요 (1)</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 3. 인터랙션 핸들러 (탭, 선택 버튼, 알림)
+    // =========================================================================
+    function switchTab(tab) {
+      const studentView = document.getElementById('view-student');
+      const teacherView = document.getElementById('view-teacher');
+      const studentBtn = document.getElementById('tab-student-btn');
+      const teacherBtn = document.getElementById('tab-teacher-btn');
+
+      if (tab === 'student') {
+        studentView.classList.remove('hidden');
+        teacherView.classList.add('hidden');
+        studentBtn.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold smooth-transition bg-terracotta-500 text-white shadow-sm flex items-center justify-center gap-1.5';
+        teacherBtn.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold smooth-transition text-stone-600 hover:text-stone-900 flex items-center justify-center gap-1.5';
+      } else {
+        studentView.classList.add('hidden');
+        teacherView.classList.remove('hidden');
+        teacherBtn.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold smooth-transition bg-forest-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+        studentBtn.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold smooth-transition text-stone-600 hover:text-stone-900 flex items-center justify-center gap-1.5';
+        renderDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPill(type, btnEl) {
+      const containerId = type === 'group' ? 'group-selector' : 'role-selector';
+      const activeClass = type === 'group'
+        ? 'pill-btn py-2.5 px-3 rounded-2xl border-2 border-terracotta-500 bg-terracotta-50 text-terracotta-700 text-sm font-extrabold shadow-xs smooth-transition'
+        : 'pill-btn py-2.5 px-3 rounded-2xl border-2 border-forest-600 bg-forest-50 text-forest-700 text-xs sm:text-sm font-extrabold shadow-xs smooth-transition';
+      const defaultClass = type === 'group'
+        ? 'pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition'
+        : 'pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold hover:border-forest-400 smooth-transition';
+
+      document.querySelectorAll(`#${containerId} .pill-btn`).forEach(b => {
+        b.className = defaultClass;
+      });
+      btnEl.className = activeClass;
+
+      if (type === 'group') selectedGroup = btnEl.dataset.value;
+      if (type === 'role') selectedRole = btnEl.dataset.value;
+    }
+
+    function selectSelfScore(qIdx, score, btnEl) {
+      selfRatings[qIdx] = score;
+      const group = document.getElementById(`self-btn-group-${qIdx}`);
+      group.querySelectorAll('.self-pill').forEach(b => {
+        b.className = 'self-pill py-2 px-2 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-forest-400 smooth-transition';
+      });
+      btnEl.className = 'self-pill py-2 px-2 rounded-xl border-2 border-forest-600 bg-forest-600 text-white text-xs font-extrabold shadow-xs smooth-transition';
+    }
+
+    function appendSlogan(slogan) {
+      const input = document.getElementById('pledge-input');
+      const current = input.value.trim();
+      if (!current.includes(slogan)) {
+        input.value = current ? `${current} ${slogan}` : slogan;
+      }
+      input.focus();
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'warn') {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-message');
+
+      text.textContent = msg;
+      if (type === 'success') {
+        banner.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3.5 rounded-2xl shadow-xl border border-forest-300 bg-forest-700 text-white text-sm font-semibold flex items-center justify-between gap-3 animate-fade-up';
+        icon.textContent = '✅';
+      } else {
+        banner.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3.5 rounded-2xl shadow-xl border border-terracotta-300 bg-stone-900 text-white text-sm font-semibold flex items-center justify-between gap-3 animate-fade-up';
+        icon.textContent = '⚠️';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 3600);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. 학생 폼 제출 및 즉시 채점 로직
+    // =========================================================================
+    document.getElementById('student-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const studentId = document.getElementById('student-id').value.trim();
+      const studentName = document.getElementById('student-name').value.trim();
+      const q1El = document.querySelector('input[name="q1"]:checked');
+      const q2El = document.querySelector('input[name="q2"]:checked');
+      const pledge = document.getElementById('pledge-input').value.trim();
+
+      if (!studentId || !studentName) {
+        showToast('학번과 이름을 모두 입력해 주세요.');
+        return;
+      }
+      if (!selectedGroup) {
+        showToast('소속 모둠(1~6모둠)을 선택해 주세요.');
+        return;
+      }
+      if (!selectedRole) {
+        showToast('모둠 내 나의 역할을 선택해 주세요.');
+        return;
+      }
+      if (!q1El || !q2El) {
+        showToast('형성평가 1번과 2번 문항을 모두 선택해 주세요.');
+        return;
+      }
+      if (selfRatings.some(r => r === 0)) {
+        showToast('자기평가 4개 항목을 모두 체크해 주세요.');
+        return;
+      }
+      if (!pledge) {
+        showToast('오늘부터 실천할 기후 행동 다짐 한 줄을 입력해 주세요.');
+        return;
+      }
+
+      const q1Val = q1El.value;
+      const q2Val = q2El.value;
+
+      const newEntry = {
+        id: studentId,
+        name: studentName,
+        group: selectedGroup,
+        role: selectedRole,
+        q1: q1Val,
+        q2: q2Val,
+        self: [...selfRatings],
+        pledge: pledge,
+        isNew: true
+      };
+
+      const responses = loadResponses();
+      // 동일 학번+이름 재제출 시 덮어쓰기, 아니면 맨 앞에 추가
+      const existingIdx = responses.findIndex(r => r.id === studentId && r.name === studentName);
+      if (existingIdx !== -1) {
+        responses[existingIdx] = newEntry;
+      } else {
+        responses.unshift(newEntry);
+      }
+      saveResponses(responses);
+
+      renderStudentResult(newEntry);
+      showToast('평가가 정상적으로 제출되었습니다!', 'success');
+    });
+
+    function renderStudentResult(entry) {
+      const form = document.getElementById('student-form');
+      const card = document.getElementById('student-result-card');
+
+      const q1Correct = entry.q1 === '1';
+      const q2Correct = entry.q2 === '1';
+      const score = (q1Correct ? 1 : 0) + (q2Correct ? 1 : 0);
+      const selfAvg = (entry.self.reduce((a, b) => a + b, 0) / entry.self.length).toFixed(1);
+
+      document.getElementById('res-student-meta').textContent = `${entry.id} ${entry.name} (${entry.group} · ${entry.role})`;
+
+      const titleEl = document.getElementById('res-score-title');
+      const subEl = document.getElementById('res-score-subtitle');
+      if (score === 2) {
+        titleEl.innerHTML = `형성평가 결과: <span class="text-forest-600">2 / 2문항 정답!</span>`;
+        subEl.textContent = '¡Excelente! 스페인어권 대중음악 장르와 청유문 표현을 완벽하게 이해했습니다.';
+      } else if (score === 1) {
+        titleEl.innerHTML = `형성평가 결과: <span class="text-sun-500">1 / 2문항 정답</span>`;
+        subEl.textContent = '¡Buen trabajo! 아래 해설을 통해 헷갈린 개념을 한 번 더 확인해 보세요.';
+      } else {
+        titleEl.innerHTML = `형성평가 결과: <span class="text-terracotta-600">0 / 2문항 정답</span>`;
+        subEl.textContent = '아래 핵심 해설을 읽고 스페인 룸바와 청유문(-amos) 표현을 꼭 기억해 둡시다!';
+      }
+
+      // 문항 1 박스 스타일링
+      const q1Box = document.getElementById('res-q1-box');
+      const q1Badge = document.getElementById('res-q1-badge');
+      document.getElementById('res-q1-user').textContent = Q1_OPTIONS[entry.q1];
+      if (q1Correct) {
+        q1Box.className = 'p-4 rounded-2xl border border-forest-200 bg-forest-50/70 space-y-2';
+        q1Badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-forest-600 text-white';
+        q1Badge.textContent = '정답 ⭕';
+      } else {
+        q1Box.className = 'p-4 rounded-2xl border border-terracotta-200 bg-terracotta-50/70 space-y-2';
+        q1Badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-terracotta-600 text-white';
+        q1Badge.textContent = '오답 확인 ❗';
+      }
+
+      // 문항 2 박스 스타일링
+      const q2Box = document.getElementById('res-q2-box');
+      const q2Badge = document.getElementById('res-q2-badge');
+      document.getElementById('res-q2-user').textContent = Q2_OPTIONS[entry.q2];
+      if (q2Correct) {
+        q2Box.className = 'p-4 rounded-2xl border border-forest-200 bg-forest-50/70 space-y-2';
+        q2Badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-forest-600 text-white';
+        q2Badge.textContent = '정답 ⭕';
+      } else {
+        q2Box.className = 'p-4 rounded-2xl border border-terracotta-200 bg-terracotta-50/70 space-y-2';
+        q2Badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-terracotta-600 text-white';
+        q2Badge.textContent = '오답 확인 ❗';
+      }
+
+      document.getElementById('res-self-avg').textContent = `자기평가 평균 ${selfAvg} / 3.0`;
+      document.getElementById('res-pledge-text').textContent = `“${entry.pledge}”`;
+
+      form.classList.add('hidden');
+      card.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetStudentForm() {
+      document.getElementById('student-form').reset();
+      selectedGroup = '';
+      selectedRole = '';
+      selfRatings = [0, 0, 0, 0];
+
+      document.querySelectorAll('#group-selector .pill-btn').forEach(b => {
+        b.className = 'pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-sm font-bold hover:border-terracotta-300 smooth-transition';
+      });
+      document.querySelectorAll('#role-selector .pill-btn').forEach(b => {
+        b.className = 'pill-btn py-2.5 px-3 rounded-2xl border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold hover:border-forest-400 smooth-transition';
+      });
+      renderSelfEvalForm();
+
+      document.getElementById('student-result-card').classList.add('hidden');
+      document.getElementById('student-form').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. 교사용 실시간 통계 대시보드 렌더링
+    // =========================================================================
+    function renderDashboard() {
+      const list = loadResponses();
+      const total = list.length;
+      updateHeaderBadge(total);
+
+      if (total === 0) return;
+
+      const q1CorrectCount = list.filter(r => r.q1 === '1').length;
+      const q2CorrectCount = list.filter(r => r.q2 === '1').length;
+      const q1Rate = Math.round((q1CorrectCount / total) * 100);
+      const q2Rate = Math.round((q2CorrectCount / total) * 100);
+
+      let totalSelfSum = 0;
+      const selfItemSums = [0, 0, 0, 0];
+      list.forEach(r => {
+        r.self.forEach((val, i) => {
+          totalSelfSum += val;
+          selfItemSums[i] += val;
+        });
+      });
+      const overallSelfAvg = (totalSelfSum / (total * 4)).toFixed(2);
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-q1-rate').textContent = q1Rate;
+      document.getElementById('kpi-q2-rate').textContent = q2Rate;
+      document.getElementById('kpi-self-avg').textContent = overallSelfAvg;
+
+      // 문항 1 막대 그래프
+      const q1Counts = { '1': 0, '2': 0, '3': 0 };
+      list.forEach(r => { if (q1Counts[r.q1] !== undefined) q1Counts[r.q1]++; });
+      document.getElementById('chart-q1').innerHTML = Object.entries(Q1_OPTIONS).map(([key, label]) => {
+        const count = q1Counts[key];
+        const pct = Math.round((count / total) * 100);
+        const isCorrect = key === '1';
+        const barColor = isCorrect ? 'bg-forest-500' : 'bg-stone-300';
+        const textColor = isCorrect ? 'text-forest-700 font-extrabold' : 'text-stone-700 font-semibold';
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs sm:text-sm ${textColor}">
+              <span>${label} ${isCorrect ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-forest-100 text-forest-700 text-[11px]">정답</span>' : ''}</span>
+              <span>${pct}% (${count}명)</span>
+            </div>
+            <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full smooth-transition" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 문항 2 막대 그래프
+      const q2Counts = { '1': 0, '2': 0, '3': 0, '4': 0 };
+      list.forEach(r => { if (q2Counts[r.q2] !== undefined) q2Counts[r.q2]++; });
+      document.getElementById('chart-q2').innerHTML = Object.entries(Q2_OPTIONS).map(([key, label]) => {
+        const count = q2Counts[key];
+        const pct = Math.round((count / total) * 100);
+        const isCorrect = key === '1';
+        const isCommonDistractor = key === '2' && count > 0;
+        const barColor = isCorrect ? 'bg-forest-500' : (isCommonDistractor ? 'bg-sun-500' : 'bg-stone-300');
+        const textColor = isCorrect ? 'text-forest-700 font-extrabold' : 'text-stone-700 font-semibold';
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs sm:text-sm ${textColor}">
+              <span>${label} ${isCorrect ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-forest-100 text-forest-700 text-[11px]">정답</span>' : (isCommonDistractor ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px]">주요 오답</span>' : '')}</span>
+              <span>${pct}% (${count}명)</span>
+            </div>
+            <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full smooth-transition" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 자기평가 4개 항목 평균 차트
+      const shortLabels = [
+        '1. 명령문·청유문 가사 퇴고 및 강세 점검',
+        '2. 스페인어권 대중음악 장르 구분·선정',
+        '3. Suno AI 음원 발음·분위기 비평 및 수정',
+        '4. 모둠 내 역할 수행 및 발표 경청'
+      ];
+      document.getElementById('self-avg-chart').innerHTML = shortLabels.map((label, idx) => {
+        const avg = (selfItemSums[idx] / total).toFixed(2);
+        const pct = Math.round((avg / 3) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+              <span class="font-bold text-stone-700">${label}</span>
+              <span class="font-extrabold text-terracotta-600">${avg} <span class="text-stone-400 font-normal">/ 3.0</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-terracotta-500 to-sun-500 rounded-full smooth-transition" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 실천 다짐 월 렌더링
+      const filterGroup = document.getElementById('group-filter').value;
+      const filtered = filterGroup === 'ALL' ? list : list.filter(r => r.group === filterGroup);
+      document.getElementById('pledge-wall').innerHTML = filtered.map(item => `
+        <div class="p-3.5 rounded-2xl border ${item.isNew ? 'border-terracotta-300 bg-terracotta-50/50' : 'border-stone-200/80 bg-stone-50/70'} space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-forest-100 text-forest-800 text-[11px] font-extrabold">${item.group}</span>
+              <span class="text-xs font-bold text-stone-800">${item.name}</span>
+              <span class="text-[11px] text-stone-400">(${item.role})</span>
+            </div>
+            ${item.isNew ? '<span class="px-2 py-0.5 rounded-full bg-terracotta-500 text-white text-[10px] font-extrabold">NEW</span>' : ''}
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 font-medium leading-relaxed">“${escapeHTML(item.pledge)}”</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleSingleExplanation(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    function toggleAllExplanations() {
+      allExplanationsOpen = !allExplanationsOpen;
+      const exp1 = document.getElementById('exp-q1');
+      const exp2 = document.getElementById('exp-q2');
+      const btn = document.getElementById('toggle-all-exp-btn');
+
+      if (allExplanationsOpen) {
+        exp1.classList.remove('hidden');
+        exp2.classList.remove('hidden');
+        btn.textContent = '💡 정답·오답 해설 모두 접기';
+      } else {
+        exp1.classList.add('hidden');
+        exp2.classList.add('hidden');
+        btn.textContent = '💡 정답·오답 해설 모두 펼치기';
+      }
+    }
+
+    function resetSampleData() {
+      saveResponses([...INITIAL_SAMPLE_DATA]);
+      renderDashboard();
+      showToast('초기 학급 데이터(24명)로 복원되었습니다.', 'success');
+    }
+
+    function exportCSV() {
+      const list = loadResponses();
+      const headers = ['학번', '이름', '모둠', '역할', '문항1_장르', '문항2_청유문', '자기평가1', '자기평가2', '자기평가3', '자기평가4', '기후행동실천다짐'];
+      const rows = list.map(r => [
+        r.id,
+        r.name,
+        r.group,
+        r.role,
+        r.q1 === '1' ? 'O' : 'X',
+        r.q2 === '1' ? 'O' : 'X',
+        ...r.self,
+        `"${(r.pledge || '').replace(/"/g, '""')}"`
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '스페인어_AI캠페인송_형성자기평가_결과.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('평가 결과 CSV 파일이 다운로드되었습니다.', 'success');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 페이지 로드 시 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSelfEvalForm();
+      const initialList = loadResponses();
+      updateHeaderBadge(initialList.length);
+    });
+  </script>
+</body>
+</html>
